@@ -35,6 +35,9 @@ globalThis.reporterJsOptions = {
 await import('https://cdn.jsdelivr.net/gh/nuxodin/reporter.js/mod.js');
 ```
 
+On a server, an uncaught exception or unhandled rejection is reported, then the process ends. If your
+application listens to `unhandledRejection` itself, the rejection is left to it.
+
 ### As a package
 
 `npm install @nuxodin/reporter` or `deno add npm:@nuxodin/reporter`, then:

@@ -23,7 +23,10 @@ globalThis.reporterJs = {
                 process.exit(1);
             };
             process.on('uncaughtException', fatal);
-            if (globalThis.Bun) process.on('unhandledRejection', error => fatal(error, 'unhandledRejection')); // not routed above
+            if (globalThis.Bun) process.on('unhandledRejection', error => { // not routed above
+                if (process.listenerCount('unhandledRejection') > 1) return; // the app handles it, like in Node and Deno
+                return fatal(error, 'unhandledRejection');
+            });
         } else {
             addEventListener('error', this.handleErrorEvent.bind(this), true);
             addEventListener('unhandledrejection', this.handleUnhandledRejectionEvent.bind(this), true);
